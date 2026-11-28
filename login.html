@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#176b45">
+<title>Sign in · BreatheWise — Clean Air Intelligence</title>
+<style>
+:root{--green:#176b45;--green2:#24945d;--mint:#eaf5ed;--bg:#f5f8f5;--ink:#17251d;--muted:#6d7c72;--line:#e3ebe4;--white:#fff;--red:#c64d43;--red-bg:#fdf0ef;--shadow:0 16px 40px rgba(27,65,42,.08)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at top left,#eaf5ed 0%,var(--bg) 48%);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;display:grid;place-items:center;padding:24px 16px}
+button,input{font:inherit}
+button{cursor:pointer}
+.auth-shell{width:100%;max-width:960px;background:var(--white);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);display:grid;grid-template-columns:1.05fr 1fr;overflow:hidden}
+.brand-panel{background:linear-gradient(155deg,#176b45 0%,#104f33 100%);color:#fff;padding:42px 36px;display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+.brand{display:flex;gap:12px;align-items:center}
+.logo{width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.16);display:grid;place-items:center;font-size:24px}
+.brand strong{font-size:22px;letter-spacing:-.5px;display:block}
+.brand small{font-size:10px;letter-spacing:2px;text-transform:uppercase;opacity:.8}
+.hero h1{font-size:clamp(26px,3vw,34px);line-height:1.15;letter-spacing:-1px;margin:0 0 12px}
+.hero p{margin:0;color:rgba(255,255,255,.86);font-size:14px}
+.highlights{display:grid;gap:12px;margin-top:24px}
+.highlight{display:flex;gap:11px;align-items:flex-start;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);border-radius:13px;padding:12px 14px;font-size:13px}
+.highlight b{display:block;margin-bottom:2px}
+.highlight span{color:rgba(255,255,255,.82);font-size:12px}
+.panel-foot{font-size:11px;color:rgba(255,255,255,.72)}
+.form-panel{padding:40px 36px;display:flex;flex-direction:column;justify-content:center}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--bg);padding:5px;border-radius:12px;border:1px solid var(--line);margin-bottom:24px}
+.tab{border:0;background:transparent;padding:10px 12px;border-radius:9px;font-weight:700;font-size:13px;color:var(--muted)}
+.tab.active{background:var(--white);color:var(--green);box-shadow:0 2px 8px rgba(23,107,69,.08)}
+.form-head h2{margin:0 0 4px;font-size:22px;letter-spacing:-.5px}
+.form-head p{margin:0 0 20px;font-size:13px;color:var(--muted)}
+.field-group{margin-bottom:15px}
+.field-group label{display:block;font-size:12px;font-weight:700;margin-bottom:6px;color:var(--ink)}
+.input-wrap{position:relative;display:flex;align-items:center}
+.field{width:100%;border:1px solid var(--line);background:#fff;border-radius:11px;padding:11px 13px;color:var(--ink);outline:none;transition:border-color .15s,box-shadow .15s}
+.field:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(23,107,69,.12)}
+.toggle-pw{position:absolute;right:10px;border:0;background:transparent;color:var(--muted);font-size:12px;font-weight:700;padding:4px 6px}
+.alert{padding:11px 13px;border-radius:11px;font-size:13px;margin-bottom:16px;display:none}
+.alert.error{display:block;background:var(--red-bg);color:var(--red);border:1px solid #f2cbc8}
+.btn{border:0;border-radius:11px;padding:12px 16px;font-weight:750;font-size:14px;width:100%;transition:background .15s}
+.btn-primary{background:var(--green);color:#fff}
+.btn-primary:hover{background:#105a38}
+.btn-primary:disabled{opacity:.65;cursor:not-allowed}
+.btn-soft{background:var(--mint);color:var(--green);margin-top:10px;font-size:13px;padding:10px 14px}
+.btn-soft:hover{background:#dceee1}
+.demo-box{margin-top:20px;padding:13px 14px;background:#f7faf7;border:1px dashed #cfe0d2;border-radius:12px;font-size:12px;color:var(--muted)}
+.demo-box code{color:var(--ink);font-weight:700}
+.hidden{display:none!important}
+@media(max-width:780px){
+  .auth-shell{grid-template-columns:1fr}
+  .brand-panel{padding:28px 24px}
+  .highlights{display:none}
+  .form-panel{padding:28px 24px}
+}
+</style>
+</head>
+<body>
+<main class="auth-shell">
+  <section class="brand-panel">
+    <div>
+      <div class="brand">
+        <div class="logo">🌿</div>
+        <div>
+          <strong>BreatheWise</strong>
+          <small>Clean Air Intelligence</small>
+        </div>
+      </div>
+      <div class="hero" style="margin-top:34px">
+        <h1>Breathe better,<br>plan smarter.</h1>
+        <p>Sign in to access your air-quality snapshot, personalized daily routines, indoor air checklist, and Gemini-powered clean air assistant.</p>
+      </div>
+      <div class="highlights">
+        <div class="highlight"><span>◫</span><div><b>City AQI Snapshot</b><span>Track illustrative PM2.5, PM10, and NO₂ profiles across cities.</span></div></div>
+        <div class="highlight"><span>⌂</span><div><b>Indoor Air Guardian</b><span>Follow practical home actions and monitor checklist progress.</span></div></div>
+        <div class="highlight"><span>✧</span><div><b>Gemini AI Assistant</b><span>Get grounded guidance tailored to your household and commute.</span></div></div>
+      </div>
+    </div>
+    <div class="panel-foot">BreatheWise prototype · Environmental guidance, not medical advice.</div>
+  </section>
+
+  <section class="form-panel">
+    <div class="tabs" role="tablist" aria-label="Authentication mode">
+      <button id="tab-login" class="tab active" type="button" role="tab" aria-selected="true">Sign in</button>
+      <button id="tab-register" class="tab" type="button" role="tab" aria-selected="false">Create account</button>
+    </div>
+
+    <div id="auth-error" class="alert" role="alert"></div>
+
+    <form id="login-form">
+      <div class="form-head">
+        <h2>Welcome back</h2>
+        <p>Sign in with your BreatheWise account to continue.</p>
+      </div>
+      <div class="field-group">
+        <label for="login-email">Email address</label>
+        <input id="login-email" class="field" type="email" autocomplete="email" placeholder="you@example.com" required>
+      </div>
+      <div class="field-group">
+        <label for="login-password">Password</label>
+        <div class="input-wrap">
+          <input id="login-password" class="field" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+          <button class="toggle-pw" type="button" data-toggle="login-password">Show</button>
+        </div>
+      </div>
+      <button id="login-submit" class="btn btn-primary" type="submit">Sign in →</button>
+
+      <div class="demo-box">
+        <div><strong>Quick demo access:</strong></div>
+        <div style="margin-top:4px">Email: <code>demo@breathewise.local</code> · Password: <code>BreatheWise123!</code></div>
+        <button id="fill-demo" class="btn btn-soft" type="button">Use demo account</button>
+      </div>
+    </form>
+
+    <form id="register-form" class="hidden">
+      <div class="form-head">
+        <h2>Create your account</h2>
+        <p>Save your household profile and explore BreatheWise AI.</p>
+      </div>
+      <div class="field-group">
+        <label for="reg-name">Full name</label>
+        <input id="reg-name" class="field" type="text" autocomplete="name" placeholder="Avinash S" minlength="2" maxlength="60" required>
+      </div>
+      <div class="field-group">
+        <label for="reg-email">Email address</label>
+        <input id="reg-email" class="field" type="email" autocomplete="email" placeholder="you@example.com" required>
+      </div>
+      <div class="field-group">
+        <label for="reg-password">Password</label>
+        <div class="input-wrap">
+          <input id="reg-password" class="field" type="password" autocomplete="new-password" placeholder="At least 6 characters" minlength="6" required>
+          <button class="toggle-pw" type="button" data-toggle="reg-password">Show</button>
+        </div>
+      </div>
+      <button id="reg-submit" class="btn btn-primary" type="submit">Create account →</button>
+    </form>
+  </section>
+</main>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+
+function showError(msg) {
+  const box = $("auth-error");
+  if (!msg) {
+    box.className = "alert";
+    box.textContent = "";
+    return;
+  }
+  box.className = "alert error";
+  box.textContent = msg;
+}
+
+function setMode(mode) {
+  showError("");
+  const isLogin = mode === "login";
+  $("tab-login").classList.toggle("active", isLogin);
+  $("tab-register").classList.toggle("active", !isLogin);
+  $("tab-login").setAttribute("aria-selected", String(isLogin));
+  $("tab-register").setAttribute("aria-selected", String(!isLogin));
+  $("login-form").classList.toggle("hidden", !isLogin);
+  $("register-form").classList.toggle("hidden", isLogin);
+}
+
+$("tab-login").addEventListener("click", () => setMode("login"));
+$("tab-register").addEventListener("click", () => setMode("register"));
+
+document.querySelectorAll("[data-toggle]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const input = $(btn.dataset.toggle);
+    const showing = input.type === "text";
+    input.type = showing ? "password" : "text";
+    btn.textContent = showing ? "Show" : "Hide";
+  });
+});
+
+async function submitAuth(url, payload, button, defaultLabel) {
+  showError("");
+  button.disabled = true;
+  button.textContent = "Please wait…";
+  try {
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      throw new Error(data.error || "Authentication failed.");
+    }
+    window.location.href = "/";
+  } catch (err) {
+    showError(err instanceof Error ? err.message : "Authentication failed.");
+    button.disabled = false;
+    button.textContent = defaultLabel;
+  }
+}
+
+$("login-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  submitAuth(
+    "/api/v1/auth/login",
+    {
+      email: $("login-email").value,
+      password: $("login-password").value,
+    },
+    $("login-submit"),
+    "Sign in →"
+  );
+});
+
+$("fill-demo").addEventListener("click", () => {
+  $("login-email").value = "demo@breathewise.local";
+  $("login-password").value = "BreatheWise123!";
+  submitAuth(
+    "/api/v1/auth/login",
+    {
+      email: $("login-email").value,
+      password: $("login-password").value,
+    },
+    $("login-submit"),
+    "Sign in →"
+  );
+});
+
+$("register-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  submitAuth(
+    "/api/v1/auth/register",
+    {
+      name: $("reg-name").value,
+      email: $("reg-email").value,
+      password: $("reg-password").value,
+    },
+    $("reg-submit"),
+    "Create account →"
+  );
+});
+</script>
+</body>
+</html>

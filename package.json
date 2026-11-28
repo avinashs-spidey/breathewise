@@ -1,0 +1,14 @@
+{
+  "name": "breathewise-ai",
+  "version": "1.0.0",
+  "description": "BreatheWise Clean Air Intelligence web app with Node.js backend and Google Gemini AI assistant",
+  "type": "module",
+  "main": "server.mjs",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

@@ -1,0 +1,1 @@
+No external assets are required by the current prototype. The interface uses emoji and CSS styling. Place any future licensed icons, illustrations, or screenshots in this folder and document their sources.

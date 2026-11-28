@@ -1,0 +1,20 @@
+{
+  "users": [
+    {
+      "id": "user_demo",
+      "name": "Demo Family",
+      "email": "demo@breathewise.local",
+      "passwordHash": "cc23fd0756850ebe8cfbb60255bdb76c:c0ebc59031cfed952d33abc79357accda6bb1cb8b305161085f7dea0159db03a9ea66e305798d0d8bb3de180413aab0fb2570726360ae121a616d64a77f43b49",
+      "role": "demo",
+      "createdAt": "2026-11-25T05:35:53.251Z"
+    },
+    {
+      "id": "user_3705c9fa-8883-4bd3-83aa-a38ae9497472",
+      "name": "XYZ",
+      "email": "xyz@gmail.com",
+      "passwordHash": "62cd53868998e19a20f5d0abd552dbe0:69f1904a9842bec88a4ddb5646f5a5beec43c1e98be8728aee493a5bd81aade8642193b855cb6b4496d58797cd2525ac755c44e1a269b0edc29d99cc6e9642ed",
+      "role": "member",
+      "createdAt": "2026-11-25T05:37:23.011Z"
+    }
+  ]
+}

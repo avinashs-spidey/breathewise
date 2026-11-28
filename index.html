@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#176b45">
+<title>BreatheWise — Clean Air Intelligence</title>
+<style>
+:root{--green:#176b45;--green2:#24945d;--mint:#eaf5ed;--bg:#f5f8f5;--ink:#17251d;--muted:#6d7c72;--line:#e3ebe4;--white:#fff;--amber:#d49a28;--red:#c64d43;--shadow:0 10px 30px rgba(27,65,42,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer}.app{min-height:100vh}.topbar{height:76px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(22px,calc((100vw - 1440px)/2));position:sticky;top:0;z-index:5}.brand{display:flex;gap:12px;align-items:center}.logo{width:44px;height:44px;border-radius:14px;background:var(--mint);display:grid;place-items:center;font-size:24px}.brand strong{font-size:21px;letter-spacing:-.6px}.brand small{display:block;font-size:10px;letter-spacing:2px;color:var(--muted);text-transform:uppercase}.top-actions{display:flex;gap:12px;align-items:center}.select,.field{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;color:var(--ink)}.avatar{width:38px;height:38px;border-radius:50%;background:var(--mint);display:grid;place-items:center;color:var(--green);font-weight:800}.layout{max-width:1440px;margin:auto;display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 76px)}aside{background:#fff;border-right:1px solid var(--line);padding:24px 15px}.nav-label{font-size:10px;font-weight:800;letter-spacing:1.5px;color:#93a097;padding:8px 12px}.nav{display:flex;width:100%;border:0;background:transparent;text-align:left;padding:12px;border-radius:10px;color:#627168;margin:3px 0;font-weight:600}.nav:hover,.nav.active{background:var(--mint);color:var(--green)}.side-note{margin-top:36px;padding:15px;border:1px solid var(--line);border-radius:14px;font-size:12px;color:var(--muted)}main{padding:30px;min-width:0}.page{display:none;max-width:1120px;margin:auto}.page.active{display:block}.eyebrow{font-size:11px;color:var(--green);font-weight:800;letter-spacing:1.5px;text-transform:uppercase}.page-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:23px}.page-head h1{font-size:clamp(25px,3vw,34px);letter-spacing:-1.2px;margin:5px 0}.page-head p{margin:0;color:var(--muted)}.tag{display:inline-flex;align-items:center;gap:6px;background:var(--mint);color:var(--green);border-radius:30px;padding:6px 10px;font-size:11px;font-weight:750;white-space:nowrap}.tag.demo{background:#fff5df;color:#8b6519}.grid{display:grid;gap:16px}.metrics{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:17px}.card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:20px;box-shadow:var(--shadow)}.metric-label{font-size:12px;color:var(--muted)}.metric{font-size:34px;font-weight:800;letter-spacing:-1.5px;margin:8px 0 1px}.metric small{font-size:13px;color:var(--muted);font-weight:600;letter-spacing:0}.sub{font-size:11px;color:var(--muted)}.two-col{grid-template-columns:1.2fr 1fr}.card h2{font-size:16px;margin:0 0 4px;letter-spacing:-.3px}.card p{color:var(--muted)}.card-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.aqi-layout{display:flex;align-items:center;gap:25px;margin:25px 0}.gauge{width:136px;height:136px;border-radius:50%;border:11px solid #e9c96f;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0}.gauge b{font-size:34px;line-height:1}.gauge span{font-size:11px;color:var(--muted)}.pollutants{flex:1;min-width:0}.pollutant{margin:12px 0}.pollutant-head{display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px}.bar{height:8px;border-radius:20px;background:#edf1ed;overflow:hidden}.bar span{display:block;height:100%;border-radius:20px;background:var(--green2);width:35%;transition:width .3s}.notice{padding:13px;background:#f4f8f3;border-radius:12px;font-size:12px;color:#53645a}.priority{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid #edf1ed}.priority:last-child{border:0}.priority .emoji{font-size:23px}.priority b{font-size:13px}.priority p{font-size:12px;margin:3px 0 0}.btn{border:0;border-radius:10px;padding:11px 15px;font-weight:750;font-size:13px}.btn-primary{background:var(--green);color:#fff}.btn-primary:hover{background:#105a38}.btn-soft{background:var(--mint);color:var(--green)}.btn-outline{background:#fff;border:1px solid var(--line);color:var(--green)}.btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}.tiles{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:15px}.tile{border:0;text-align:left;background:#f4f8f3;border-radius:13px;padding:16px;color:var(--ink)}.tile span{font-size:24px}.tile b{display:block;margin:8px 0 3px;font-size:13px}.tile small{color:var(--muted)}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin:18px 0}.form-label{font-size:12px;font-weight:750}.form-label select{display:block;width:100%;margin-top:7px}.routine-list{display:grid;gap:12px;margin-top:16px}.routine-item{background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px}.routine-item h3{font-size:14px;margin:0 0 6px}.routine-item p{font-size:13px;margin:0;color:var(--muted)}.tips-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tip-icon{font-size:27px}.tip h3{font-size:14px;margin:8px 0 4px}.tip p{font-size:12px;margin:0}.checklist{display:grid;gap:14px;margin-top:17px}.checklist label{display:flex;gap:10px;align-items:flex-start;font-size:13px}.checklist input{accent-color:var(--green);margin-top:3px}.impact-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.chatbox{height:340px;overflow:auto;display:flex;flex-direction:column;gap:11px;padding:5px 2px}.bubble{max-width:88%;padding:12px 14px;border-radius:14px;font-size:13px;white-space:pre-wrap}.bubble.bot{background:#edf5ee;border-top-left-radius:4px;align-self:flex-start}.bubble.user{background:var(--green);color:#fff;border-top-right-radius:4px;align-self:flex-end}.bubble-meta{display:block;margin-top:6px;font-size:10px;color:var(--muted)}.chat-form{display:flex;gap:8px;margin-top:14px}.chat-form input{flex:1;min-width:0}.quick-prompts{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px;align-items:center}.quick-prompts button{font-size:11px;padding:8px 10px}.btn:disabled{opacity:.6;cursor:not-allowed}.footer{max-width:1120px;margin:35px auto 0;border-top:1px solid var(--line);padding:18px 0;color:var(--muted);font-size:11px}.hidden{display:none!important}
+@media(max-width:850px){.layout{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--line);padding:10px 14px;display:flex;gap:5px;overflow-x:auto}.nav-label,.side-note{display:none}.nav{white-space:nowrap;width:auto;margin:0;padding:10px 12px}main{padding:22px 16px}.topbar{padding:0 16px}.two-col{grid-template-columns:1fr}}
+@media(max-width:560px){.topbar{height:68px}.brand strong{font-size:18px}.brand small{font-size:8px}.top-actions .location-label{display:none}.metrics,.impact-grid{grid-template-columns:1fr}.metrics .card{padding:15px}.metric{font-size:29px}.tiles,.tips-grid{grid-template-columns:1fr}.page-head{flex-direction:column}.form-grid{grid-template-columns:1fr}.aqi-layout{gap:15px}.gauge{width:112px;height:112px}.gauge b{font-size:29px}.chat-form{flex-wrap:wrap}.chat-form input{flex-basis:100%}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+ <div class="brand"><div class="logo">🌿</div><div><strong>BreatheWise</strong><small>Clean Air Intelligence</small></div></div>
+ <div class="top-actions"><span class="location-label sub">Your location</span><select id="city" class="select" aria-label="Select city"><option>Chennai</option><option>Delhi</option><option>Mumbai</option><option>Bengaluru</option></select><span id="user-name" class="location-label sub hidden"></span><div id="user-avatar" class="avatar">BW</div><button id="logout-btn" class="btn btn-outline hidden" type="button">Sign out</button></div>
+</header>
+<div class="layout">
+<aside>
+ <div class="nav-label">WORKSPACE</div>
+ <button class="nav active" data-page="overview">◫ &nbsp; Overview</button>
+ <button class="nav" data-page="routine">☀ &nbsp; Daily routine</button>
+ <button class="nav" data-page="indoor">⌂ &nbsp; Indoor air</button>
+ <button class="nav" data-page="impact">↗ &nbsp; My impact</button>
+ <button class="nav" data-page="assistant">✧ &nbsp; AI assistant</button>
+ <div class="side-note"><b>Your clean-air goal</b><p>Build healthier everyday habits through small, practical choices.</p><div class="bar"><span style="width:65%"></span></div><small>Weekly demo progress · 65%</small></div>
+</aside>
+<main>
+<section id="overview" class="page active">
+ <div class="page-head"><div><div class="eyebrow">Your environmental snapshot</div><h1>Breathe better, live smarter.</h1><p>Your clean-air companion for everyday decisions.</p></div><span class="tag demo">● Demonstration data</span></div>
+ <div class="grid metrics">
+  <div class="card"><div class="metric-label">Air Quality Index · AQI</div><div class="metric"><span id="aqi">92</span> <small id="status" style="color:#a47719">Moderate</small></div><div class="sub" id="city-label">Chennai · Illustrative reading</div></div>
+  <div class="card"><div class="metric-label">PM2.5 concentration</div><div class="metric"><span id="pm25">32</span> <small>µg/m³</small></div><div class="sub">Simulated particulate reading</div></div>
+  <div class="card"><div class="metric-label">Weather conditions</div><div class="metric">28° <small>C</small></div><div class="sub">Illustrative weather · not a forecast</div></div>
+ </div>
+ <div class="grid two-col">
+  <div class="card"><div class="card-head"><div><h2>Air quality overview</h2><div class="sub">Illustrative pollutant profile</div></div><span class="tag">AQI monitor</span></div>
+   <div class="aqi-layout"><div class="gauge"><b id="gauge">92</b><span>AQI</span></div><div class="pollutants">
+    <div class="pollutant"><div class="pollutant-head"><span>PM2.5</span><b id="pm25v">32</b></div><div class="bar"><span id="pm25bar" style="width:40%;background:#d3a13d"></span></div></div>
+    <div class="pollutant"><div class="pollutant-head"><span>PM10</span><b id="pm10">58</b></div><div class="bar"><span id="pm10bar" style="width:58%"></span></div></div>
+    <div class="pollutant"><div class="pollutant-head"><span>NO₂</span><b id="no2">18</b></div><div class="bar"><span id="no2bar" style="width:22%"></span></div></div>
+   </div></div><div class="notice" id="air-advice">Consider reducing prolonged strenuous outdoor activity if air quality worsens. Check current official readings before making decisions.</div>
+  </div>
+  <div class="card"><h2>Today's AI priorities</h2>
+   <div class="priority"><span class="emoji">🏠</span><div><b>Optimize indoor air</b><p>Use effective filtration and manage outdoor-air entry.</p></div></div>
+   <div class="priority"><span class="emoji">🚌</span><div><b>Choose shared mobility</b><p>Consider public transportation for suitable journeys.</p></div></div>
+   <div class="priority"><span class="emoji">🌱</span><div><b>Build one green habit</b><p>Avoid waste burning and reduce unnecessary trips.</p></div></div>
+   <button class="btn btn-primary" style="width:100%;margin-top:10px" data-go="routine">View my daily plan →</button>
+  </div>
+ </div>
+ <div class="card" style="margin-top:16px"><div class="card-head"><div><h2>Your personalized clean-air journey</h2><div class="sub">Explore practical steps for your household.</div></div><span class="tag">3 focus areas</span></div>
+  <div class="grid tiles"><button class="tile" data-go="routine"><span>☀️</span><b>Daily routine</b><small>Plan your day around air quality.</small></button><button class="tile" data-go="indoor"><span>🏡</span><b>Indoor protection</b><small>Improve the air inside your home.</small></button><button class="tile" data-go="impact"><span>🌍</span><b>My impact</b><small>Understand your sustainable actions.</small></button></div>
+ </div>
+</section>
+<section id="routine" class="page">
+ <div class="page-head"><div><div class="eyebrow">Personalized planning</div><h1>Your daily clean-air routine</h1><p>A practical plan adapted to your location and household.</p></div></div>
+ <div class="card"><h2>Customize your lifestyle</h2><div class="form-grid"><label class="form-label">Household type<select id="family" class="field"><option>Family with children</option><option>Adults</option><option>Senior citizens at home</option><option>Shared student accommodation</option></select></label><label class="form-label">Primary commute<select id="commute" class="field"><option>Private car</option><option>Two-wheeler</option><option>Public transport</option><option>Walking or cycling</option><option>Work from home</option></select></label></div><button id="generate" class="btn btn-primary">✧ Generate my daily routine</button></div>
+ <div id="routine-list" class="routine-list">
+  <div class="routine-item"><h3>🌅 Morning</h3><p>Check current AQI before planning outdoor activities. Choose indoor exercise when pollution is high.</p></div>
+  <div class="routine-item"><h3>☀️ Afternoon</h3><p>Prefer shared transport where practical. Avoid unnecessary trips and high-traffic exposure.</p></div>
+  <div class="routine-item"><h3>🌙 Evening</h3><p>Check outdoor conditions before ventilating. Use suitable particle filtration indoors if available.</p></div>
+ </div>
+</section>
+<section id="indoor" class="page">
+ <div class="page-head"><div><div class="eyebrow">Home air management</div><h1>Your indoor air guardian</h1><p>Small household changes can help reduce indoor pollutant exposure.</p></div></div>
+ <div class="grid tips-grid">
+  <div class="card tip"><div class="tip-icon">🌀</div><h3>HEPA filtration</h3><p>Choose a correctly sized, properly maintained HEPA air cleaner for occupied rooms.</p><span class="tag" style="margin-top:12px">Particle reduction</span></div>
+  <div class="card tip"><div class="tip-icon">🍳</div><h3>Cooking ventilation</h3><p>Use an externally vented kitchen exhaust when possible. Avoid indoor smoke sources.</p><span class="tag" style="margin-top:12px">Source control</span></div>
+  <div class="card tip"><div class="tip-icon">🪟</div><h3>Smart ventilation</h3><p>Ventilate when outdoor air is cleaner. Keep windows closed during severe pollution episodes.</p><span class="tag" style="margin-top:12px">Exposure management</span></div>
+  <div class="card tip"><div class="tip-icon">🧹</div><h3>Dust management</h3><p>Use damp dusting and wet mopping. Avoid dry sweeping that can resuspend particles.</p><span class="tag" style="margin-top:12px">Indoor hygiene</span></div>
+ </div>
+ <div class="card" style="margin-top:16px"><h2>My home action checklist</h2><p class="sub">Tick the steps you have completed.</p><div id="checklist" class="checklist">
+  <label><input type="checkbox"> Check outdoor AQI before opening windows</label><label><input type="checkbox"> Clean or inspect air purifier filters</label><label><input type="checkbox"> Use kitchen exhaust while cooking</label><label><input type="checkbox"> Avoid incense, smoking and indoor burning</label><label><input type="checkbox"> Damp-mop floors and reduce dust buildup</label>
+ </div><div class="bar" style="margin-top:17px"><span id="checkbar" style="width:0%"></span></div><div id="checkcount" class="sub" style="margin-top:7px">0 of 5 actions completed</div></div>
+</section>
+<section id="impact" class="page">
+ <div class="page-head"><div><div class="eyebrow">Sustainability analytics</div><h1>Your impact matters.</h1><p>Illustrative estimates show how habits can add up.</p></div></div>
+ <div class="grid impact-grid">
+  <div class="card"><div class="metric-label">Shared trips logged</div><div class="metric" id="trips">4</div><div class="sub">Demo weekly activity</div></div>
+  <div class="card"><div class="metric-label">Estimated CO₂ avoided</div><div class="metric"><span id="carbon">8.0</span><small> kg</small></div><div class="sub">Illustrative comparison</div></div>
+  <div class="card"><div class="metric-label">Indoor actions completed</div><div class="metric" id="actions">0/5</div><div class="sub">Based on your checklist</div></div>
+ </div>
+ <div class="card" style="margin-top:16px"><h2>Log a sustainable action</h2><p class="sub">Add an action to explore its estimated impact.</p><div class="btn-row"><button class="btn btn-soft" data-action="trip">🚌 Shared trip</button><button class="btn btn-soft" data-action="walk">🚶 Walk / cycle</button><button class="btn btn-soft" data-action="waste">♻️ Avoid waste burning</button></div><p id="log-message" class="sub" aria-live="polite">No new actions logged yet.</p></div>
+ <div class="card" style="margin-top:16px"><h2>What does this impact mean?</h2><p style="font-size:13px">Avoided CO₂ is estimated by comparing a hypothetical solo-car journey with a shared or alternative journey. Actual savings depend on vehicle type, distance, occupancy and energy source. These estimates do not represent a measured reduction in local AQI.</p></div>
+</section>
+<section id="assistant" class="page">
+ <div class="page-head"><div><div class="eyebrow">Conversational environmental guide</div><h1>Ask BreatheWise</h1><p>Explore practical air-quality and sustainability guidance powered by Gemini AI.</p></div><span id="ai-status" class="tag demo">● Checking AI backend…</span></div>
+ <div class="card"><div id="chatbox" class="chatbox" aria-live="polite"><div class="bubble bot">Hello! 🌿 I'm your BreatheWise AI assistant. Ask me about indoor air, safer routines, commuting or sustainable habits — tailored to your selected city and household profile.</div></div>
+  <form id="chat-form" class="chat-form"><input id="question" class="field" placeholder="Ask about your family's air quality..." autocomplete="off" required><button id="send-btn" class="btn btn-primary">Send ↗</button></form>
+  <div class="quick-prompts"><button class="btn btn-soft" data-prompt="How can I improve indoor air quality?">Indoor air tips</button><button class="btn btn-soft" data-prompt="What commute should I choose?">Greener commute</button><button class="btn btn-soft" data-prompt="What should my family do on a high AQI day?">High AQI routine</button><button id="clear-chat" class="btn btn-outline" type="button">Clear chat</button></div>
+  <p id="ai-note" class="sub" style="margin-top:14px">Requests go through the BreatheWise Node.js backend so API keys stay server-side. Falls back to local demo rules if no Gemini API key is configured.</p>
+ </div>
+</section>
+<div class="footer">BreatheWise prototype · Environmental guidance, not medical advice. Demonstration readings are simulated. Verify local AQI through official monitoring sources before acting.</div>
+</main>
+</div>
+</div>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const cityData={
+ Chennai:{aqi:92,pm:32,pm10:58,no2:18,status:"Moderate"},
+ Delhi:{aqi:320,pm:185,pm10:240,no2:65,status:"Very Poor"},
+ Mumbai:{aqi:118,pm:44,pm10:82,no2:25,status:"Moderate"},
+ Bengaluru:{aqi:76,pm:24,pm10:48,no2:15,status:"Satisfactory"}
+};
+let trips=4,carbon=8.0;
+function showPage(name){
+ document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===name));
+ document.querySelectorAll(".nav").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.go)));
+function updateCity(){
+ const city=$("city").value,d=cityData[city];
+ $("aqi").textContent=d.aqi;$("gauge").textContent=d.aqi;$("pm25").textContent=d.pm;$("pm25v").textContent=d.pm;
+ $("pm10").textContent=d.pm10;$("no2").textContent=d.no2;$("status").textContent=d.status;
+ $("city-label").textContent=city+" · Illustrative reading";
+ $("status").style.color=d.aqi>200?"#bd453c":d.aqi>100?"#a47719":"#26784a";
+ $("pm25bar").style.width=Math.min(100,d.pm/2)+"%";
+ $("pm10bar").style.width=Math.min(100,d.pm10/3)+"%";
+ $("no2bar").style.width=Math.min(100,d.no2)+"%";
+ $("air-advice").textContent=d.aqi>200
+ ?"High pollution in this demonstration: reduce outdoor exertion, keep windows closed when outdoor air is worse, use effective indoor filtration if available, and follow local official advisories."
+ :d.aqi>100
+ ?"Use current local readings to plan outdoor activity. Reduce unnecessary exposure near busy roads and ventilate when outdoor air is cleaner."
+ :"Conditions in this demonstration are comparatively better. Continue checking current local readings and avoid high-traffic pollution hotspots.";
+}
+$("city").addEventListener("change",updateCity);
+$("generate").addEventListener("click",()=>{
+ const city=$("city").value,d=cityData[city],family=$("family").value,commute=$("commute").value,high=d.aqi>200;
+ const familyTip=family.includes("children")?"For children, consider indoor play when outdoor pollution is high.":family.includes("Senior")?"For older adults, avoid strenuous outdoor exertion during pollution episodes.":family.includes("student")?"Coordinate shared rides and keep indoor study areas dust-controlled.":"Plan outdoor activities around current local air-quality conditions.";
+ let travel;
+ switch(commute){
+ case "Work from home":travel="Reduce unnecessary travel and avoid outdoor exercise near traffic.";break;
+ case "Private car":travel="Consider a shared ride or public transport when practical; avoid idling.";break;
+ case "Two-wheeler":travel="Consider public transport or carpooling on high-pollution days. A suitable, well-fitting particulate respirator may reduce particle exposure outdoors.";break;
+ case "Walking or cycling":travel="Choose cleaner, less traffic-dense routes and avoid strenuous travel during high pollution.";break;
+ default:travel="Continue using public transport where practical and avoid busy roadside waiting areas.";
+ }
+ const blocks=[
+ ["🌅 Morning",high?"Check official AQI and avoid outdoor workouts or strenuous activity. Choose indoor alternatives.":"Check current AQI before exercise. Prefer quieter routes away from heavy traffic.",familyTip],
+ ["☀️ Afternoon",travel,high?"Keep windows closed if outdoor air is worse and use suitable filtration indoors.":"Ventilate when outdoor air quality is better than indoor air."],
+ ["🌙 Evening","Use kitchen exhaust while cooking, damp-mop dusty surfaces, and check outdoor conditions before opening windows. Review local alerts before tomorrow's plans."],
+ ["✧ Why this plan?",`It combines your selected household profile, commute and the ${city} demonstration AQI (${d.aqi}). This is an illustrative plan, not a live AI-generated or medical assessment.`]
+ ];
+ $("routine-list").innerHTML=blocks.map((b,i)=>`<article class="routine-item"><h3>${b[0]}</h3><p>${b.slice(1).join(" ")}</p></article>`).join("");
+});
+function updateChecklist(){
+ const boxes=[...$("checklist").querySelectorAll("input")],n=boxes.filter(x=>x.checked).length;
+ $("checkbar").style.width=(n/boxes.length*100)+"%";$("checkcount").textContent=`${n} of ${boxes.length} actions completed`;$("actions").textContent=`${n}/5`;
+}
+$("checklist").querySelectorAll("input").forEach(x=>x.addEventListener("change",updateChecklist));
+document.querySelectorAll("[data-action]").forEach(btn=>btn.addEventListener("click",()=>{
+ const kind=btn.dataset.action;
+ if(kind==="trip"){trips++;carbon+=2;}else if(kind==="walk"){trips++;carbon+=1.2;}else{carbon+=.5;}
+ $("trips").textContent=trips;$("carbon").textContent=carbon.toFixed(1);
+ $("log-message").textContent=`Logged: ${btn.textContent.trim()}. Illustrative cumulative avoided CO₂: ${carbon.toFixed(1)} kg. This is an estimate, not a measured value.`;
+}));
+function assistantReply(question){
+ const q=question.toLowerCase(),city=$("city").value,d=cityData[city];
+ if(/indoor|home|window|purifier|filter/.test(q))
+  return "Start with source control: avoid smoking, incense and indoor burning. Use an externally vented kitchen exhaust while cooking. A correctly sized HEPA air cleaner can reduce airborne particles. Open windows when outdoor air is cleaner, not during a severe pollution episode.";
+ if(/commut|travel|transport|car|bus|walk|cycle/.test(q))
+  return "Consider public transport, carpooling or combining trips. If walking or cycling, select routes away from congested roads and avoid strenuous outdoor travel when pollution is high. The best option depends on local conditions and journey length.";
+ if(/high|aqi|family|today|child|senior/.test(q))
+  return "Check your official local AQI and health advisories. On high-pollution days, reduce prolonged or strenuous outdoor activity, use indoor alternatives, close windows when outdoor air is worse and use effective filtration if available. Children, older adults and people with heart or lung conditions may need extra caution.";
+ if(/impact|carbon|emission|co2|sustain/.test(q))
+  return "Lower-emission choices such as shared trips, public transport, trip consolidation and active travel can reduce transport emissions. The dashboard's CO₂ figures are illustrative estimates, not measured savings, and they do not directly predict a change in city AQI.";
+ return "I can help with indoor air, family routines, greener travel and sustainable habits. Start by checking current official AQI readings, reducing indoor pollution sources and choosing lower-emission transport where practical. What would you like to improve first?";
+}
+const chatHistory=[];
+let chatPending=false;
+function addChat(text,who,meta){
+ const el=document.createElement("div");el.className="bubble "+(who==="user"?"user":"bot");el.textContent=text;
+ if(meta){const m=document.createElement("span");m.className="bubble-meta";m.textContent=meta;el.appendChild(m);}
+ $("chatbox").appendChild(el);$("chatbox").scrollTop=$("chatbox").scrollHeight;return el;
+}
+function getAssistantContext(){
+ const boxes=[...$("checklist").querySelectorAll("input")];
+ return {
+  household:$("family").value,
+  commute:$("commute").value,
+  checklistCompleted:boxes.filter(x=>x.checked).length,
+  checklistTotal:boxes.length,
+  tripsLogged:trips,
+  co2AvoidedKg:carbon
+ };
+}
+function updateAiBadge(aiConfigured,model,offline){
+ const badge=$("ai-status");
+ if(offline){badge.className="tag demo";badge.textContent="● Offline local fallback";return;}
+ if(aiConfigured){badge.className="tag";badge.textContent=`● Gemini AI active · ${model}`;}
+ else{badge.className="tag demo";badge.textContent="● Demo fallback · Add GEMINI_API_KEY";}
+}
+async function checkAiHealth(){
+ if(location.protocol==="file:"){updateAiBadge(false,"local-rules",true);return;}
+ try{
+  const res=await fetch("/api/v1/health");
+  if(!res.ok)throw new Error("Health check failed");
+  const info=await res.json();
+  updateAiBadge(Boolean(info.aiConfigured),info.model||"gemini-flash-latest",false);
+ }catch{
+  updateAiBadge(false,"local-rules",true);
+ }
+}
+async function sendQuestion(q){
+ q=q.trim();if(!q||chatPending)return;
+ chatPending=true;$("send-btn").disabled=true;
+ addChat(q,"user");
+ const thinking=addChat("Thinking…","bot");
+ const city=$("city").value;
+ try{
+  if(location.protocol==="file:")throw new Error("Opened via file://");
+  const res=await fetch("/api/v1/assistant/chat",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({message:q,city,history:chatHistory.slice(-10),context:getAssistantContext()})
+  });
+  const data=await res.json();
+  if(!res.ok)throw new Error(data.error||"Assistant request failed");
+  thinking.remove();
+  const isLiveAi=data.mode==="ai";
+  updateAiBadge(isLiveAi,data.model,false);
+  const meta=isLiveAi
+   ? `Gemini AI (${data.model}) · ${data.city} demo AQI ${data.aqi}`
+   : `Local fallback · ${data.city} demo AQI ${data.aqi}${data.fallbackReason?" · "+data.fallbackReason:""}`;
+  addChat(data.reply,"bot",meta);
+  chatHistory.push({role:"user",text:q},{role:"model",text:data.reply});
+ }catch{
+  thinking.remove();
+  const fallback=assistantReply(q);
+  addChat(fallback+` (Offline local fallback for ${city}; sample AQI ${cityData[city].aqi}.)`,"bot","Offline fallback · start Node server for API mode");
+  chatHistory.push({role:"user",text:q},{role:"model",text:fallback});
+ }finally{
+  chatPending=false;$("send-btn").disabled=false;$("question").focus();
+ }
+}
+$("clear-chat").addEventListener("click",()=>{
+ chatHistory.length=0;
+ $("chatbox").innerHTML='<div class="bubble bot">Hello! 🌿 I\'m your BreatheWise AI assistant. Ask me about indoor air, safer routines, commuting or sustainable habits — tailored to your selected city and household profile.</div>';
+});
+$("chat-form").addEventListener("submit",e=>{e.preventDefault();const val=$("question").value;$("question").value="";sendQuestion(val);});
+document.querySelectorAll("[data-prompt]").forEach(b=>b.addEventListener("click",()=>sendQuestion(b.dataset.prompt)));
+async function loadCurrentUser(){
+ if(location.protocol==="file:")return;
+ try{
+  const res=await fetch("/api/v1/auth/me");
+  if(!res.ok)return;
+  const data=await res.json();
+  if(!data.authenticated||!data.user){window.location.href="/login";return;}
+  $("user-avatar").textContent=data.user.initials||"BW";
+  $("user-name").textContent=data.user.name;
+  $("user-name").classList.remove("hidden");
+  $("logout-btn").classList.remove("hidden");
+ }catch{}
+}
+$("logout-btn").addEventListener("click",async()=>{
+ try{await fetch("/api/v1/auth/logout",{method:"POST"});}finally{window.location.href="/login";}
+});
+updateCity();
+checkAiHealth();
+loadCurrentUser();
+</script>
+</body>
+</html>
